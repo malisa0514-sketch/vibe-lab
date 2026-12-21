@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>우리 집 강아지 몽이</title>
+<meta name="description" content="산책과 간식을 사랑하는 우리 집 강아지 몽이를 소개합니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f1f8f5;
+    --mint: #cfeadf;
+    --butter: #fdeebb;
+    --peach: #fbd9cc;
+    --sky: #d3e6f6;
+    --card: #ffffff;
+    --ink: #4a3f3a;
+    --muted: #746760;
+    --round: "Jua", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    --sans: "Gowun Dodum", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body {
+    font-family: var(--sans);
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.7;
+    word-break: keep-all;
+  }
+  a { color: inherit; text-decoration: none; }
+  ul, ol { list-style: none; }
+  :focus-visible { outline: 3px solid #4f8f78; outline-offset: 3px; border-radius: 8px; }
+  .wrap { width: min(1000px, 100% - 40px); margin-inline: auto; }
+
+  /* 헤더 */
+  header { position: sticky; top: 0; z-index: 10; background: var(--mint); }
+  header .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 64px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font: 400 1.4rem var(--round);
+    white-space: nowrap;
+  }
+  .logo svg { width: 38px; height: 38px; }
+  nav { display: flex; gap: clamp(12px, 3vw, 28px); }
+  nav a { padding: 8px 0; white-space: nowrap; }
+  nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+
+  /* 히어로 */
+  .hero { padding: 40px 0 24px; }
+  .hero .wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 24px;
+    padding: 56px clamp(24px, 6vw, 72px);
+    background: var(--butter);
+    border-radius: 48px;
+  }
+  .hero h1 { font: 400 clamp(3.6rem, 10vw, 6.5rem)/1.1 var(--round); margin-bottom: 16px; }
+  .hero p { font-size: clamp(1.1rem, 2.4vw, 1.35rem); text-wrap: balance; }
+  .hero svg { width: min(100%, 320px); justify-self: center; }
+
+  /* 공통 섹션 */
+  section:not(.hero) { padding: clamp(40px, 6vw, 64px) 0; }
+  h2 { font: 400 clamp(1.7rem, 4vw, 2.2rem)/1.4 var(--round); margin-bottom: 24px; }
+  h3 { font: 400 1.4rem/1.4 var(--round); }
+
+  /* 좋아하는 것 */
+  .likes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .likes li { padding: 32px 28px; border-radius: 32px; }
+  .likes li:nth-child(1) { background: var(--peach); }
+  .likes li:nth-child(2) { background: var(--sky); }
+  .likes li:nth-child(3) { background: var(--mint); }
+  .likes span { display: block; font-size: 2.6rem; line-height: 1.2; margin-bottom: 14px; }
+  .likes h3 { margin-bottom: 4px; }
+
+  /* 하루 일과 */
+  .day { padding: 12px clamp(20px, 5vw, 44px); background: var(--card); border-radius: 32px; }
+  .day li {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    align-items: baseline;
+    gap: 4px 20px;
+    padding: 20px 0;
+  }
+  .day li + li { border-top: 2px dashed var(--mint); }
+  .day time { font: 400 1.15rem var(--round); color: var(--muted); }
+
+  /* 사진 갤러리 */
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .gallery li {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    overflow: hidden;
+    background: #dcdedf;
+    color: #5c6062;
+    border-radius: 28px;
+  }
+  .gallery img { width: 100%; height: 100%; object-fit: cover; }
+
+  footer { padding: 32px 0 40px; text-align: center; color: var(--muted); }
+
+  /* 스크롤 등장 효과 (reveal, shown 클래스는 스크립트가 붙입니다) */
+  .reveal .wrap {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity .8s ease-out, transform .8s ease-out;
+  }
+  .reveal.shown .wrap { opacity: 1; transform: none; }
+
+  @media (max-width: 720px) {
+    .hero .wrap { grid-template-columns: 1fr; padding: 40px 24px; text-align: center; border-radius: 36px; }
+    .hero svg { width: 200px; order: -1; }
+    .likes { grid-template-columns: 1fr; }
+    .gallery { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  }
+  @media (max-width: 480px) {
+    .logo { font-size: 1.15rem; }
+    .logo svg { width: 30px; height: 30px; }
+    nav a { font-size: .92rem; }
+    .day li { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal .wrap { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 강아지 아이콘: 헤더와 히어로에서 함께 씁니다 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="dog" viewBox="0 0 200 200">
+    <ellipse cx="100" cy="104" rx="70" ry="68" fill="#fffaf2"/>
+    <path d="M52 48C24 42 8 72 14 108c4 24 26 28 34 8 6-16 6-44 4-68z" fill="#c99a78"/>
+    <path d="M148 48c28-6 44 24 38 60-4 24-26 28-34 8-6-16-6-44-4-68z" fill="#c99a78"/>
+    <circle cx="74" cy="96" r="8" fill="#4a3f3a"/>
+    <circle cx="126" cy="96" r="8" fill="#4a3f3a"/>
+    <circle cx="77" cy="93" r="2.5" fill="#fff"/>
+    <circle cx="129" cy="93" r="2.5" fill="#fff"/>
+    <ellipse cx="60" cy="118" rx="10" ry="6" fill="#f8c3b4"/>
+    <ellipse cx="140" cy="118" rx="10" ry="6" fill="#f8c3b4"/>
+    <path d="M90 133h20v12a10 10 0 0 1-20 0z" fill="#f29c95"/>
+    <path d="M100 118v10m0 0c-4 9-18 9-21 0m21 0c4 9 18 9 21 0" fill="none" stroke="#4a3f3a" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="100" cy="114" rx="11" ry="8" fill="#4a3f3a"/>
+  </symbol>
+</svg>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top"><svg aria-hidden="true"><use href="#dog"/></svg>몽이네</a>
+    <nav aria-label="주요 메뉴">
+      <a href="#likes">좋아하는 것</a>
+      <a href="#day">하루 일과</a>
+      <a href="#gallery">사진</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>몽이</h1>
+        <p>산책과 간식을 세상에서 제일 좋아하는 우리 집 강아지</p>
+      </div>
+      <svg viewBox="0 0 200 200" role="img" aria-label="웃고 있는 강아지 그림"><use href="#dog"/></svg>
+    </div>
+  </section>
+
+  <!-- 아래 내용은 예시입니다. 몽이에게 맞게 바꿔 주세요. -->
+  <section id="likes">
+    <div class="wrap">
+      <h2>좋아하는 것</h2>
+      <ul class="likes">
+        <li>
+          <span aria-hidden="true">🌳</span>
+          <h3>동네 산책</h3>
+          <p>목줄 소리만 들려도 현관으로 달려가요.</p>
+        </li>
+        <li>
+          <span aria-hidden="true">🍠</span>
+          <h3>고구마 간식</h3>
+          <p>고구마 앞에서는 '앉아'도 단번에 해요.</p>
+        </li>
+        <li>
+          <span aria-hidden="true">⚽</span>
+          <h3>공놀이</h3>
+          <p>공을 물어 오지만 잘 돌려주지는 않아요.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="day">
+    <div class="wrap">
+      <h2>하루 일과</h2>
+      <ol class="day">
+        <li><time datetime="07:30">오전 7:30</time><div><h3>기상</h3><p>꼬리를 흔들며 가족을 깨워요.</p></div></li>
+        <li><time datetime="08:00">오전 8:00</time><div><h3>아침밥</h3><p>한 그릇을 순식간에 비워요.</p></div></li>
+        <li><time datetime="13:00">오후 1:00</time><div><h3>낮잠</h3><p>햇볕 드는 자리에서 푹 자요.</p></div></li>
+        <li><time datetime="18:30">오후 6:30</time><div><h3>저녁 산책</h3><p>하루 중 가장 신나는 시간이에요.</p></div></li>
+        <li><time datetime="22:00">오후 10:00</time><div><h3>꿈나라</h3><p>가족 곁에 꼭 붙어 잠들어요.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="wrap">
+      <h2>사진 갤러리</h2>
+      <!-- 사진을 넣으려면 '사진 1' 글자를 <img src="파일이름.jpg" alt="사진 설명"> 으로 바꿔 주세요. -->
+      <ul class="gallery">
+        <li>사진 1</li>
+        <li>사진 2</li>
+        <li>사진 3</li>
+        <li>사진 4</li>
+        <li>사진 5</li>
+        <li>사진 6</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">몽이를 보러 와 주셔서 고마워요!</div>
+</footer>
+
+<script>
+  // 섹션이 화면에 들어오면 한 번씩 아래에서 부드럽게 나타나게 합니다.
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("shown");
+        observer.unobserve(entry.target);
+      });
+    }, { rootMargin: "0px 0px -15% 0px" });
+
+    document.querySelectorAll("main section").forEach((section) => {
+      section.classList.add("reveal");
+      observer.observe(section);
+    });
+  }
+</script>
+
+</body>
+</html>

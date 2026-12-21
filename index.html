@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>예은의 바이브코딩 연습 페이지</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "IBM Plex Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    color: #1f2a2e;
+    background: #eef1f0;
+    line-height: 1.6;
+    word-break: keep-all;
+  }
+  .wrap { width: min(1080px, 100% - 40px); margin-inline: auto; padding: clamp(48px, 8vw, 88px) 0; }
+  h1 { font-size: clamp(1.8rem, 4.6vw, 3rem); line-height: 1.3; letter-spacing: -.02em; text-wrap: balance; margin-bottom: 40px; }
+
+  .pages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; list-style: none; }
+  .pages a {
+    display: block;
+    height: 100%;
+    overflow: hidden;
+    background: #fff;
+    border-radius: 14px;
+    color: inherit;
+    text-decoration: none;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .pages a:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(31, 42, 46, .14); }
+  .pages a:focus-visible { outline: 3px solid #1f6f78; outline-offset: 4px; }
+  .text { padding: 20px 22px 24px; }
+  h2 { font-size: 1.25rem; line-height: 1.4; margin-bottom: 4px; }
+  .text p { color: #56646a; }
+
+  /* 미리보기: 각 페이지의 배경색과 대표 모양 */
+  .thumb { display: grid; place-items: center; height: 150px; background: var(--back); }
+  .thumb i { display: block; width: 84px; height: 84px; border-radius: 50%; background: var(--shape); }
+  .about { --back: linear-gradient(90deg, #14213a, #f6cdb5, #cfe6f2, #a9d6ee, #ee9a6a, #3b3763); }
+  .cafe { --back: #1d2740; --shape: #f6dc93; }
+  .cute { --back: #e5dcfa; --shape: radial-gradient(circle at 24% 60%, #ffbfc4 9%, transparent 10%), radial-gradient(circle at 76% 60%, #ffbfc4 9%, transparent 10%), #ffe9a8; }
+  .paper { --back: #fff; --shape: radial-gradient(circle, #111 34%, transparent 40%) 0 0 / 6px 6px; }
+  .paper.thumb { border-bottom: 3px double #111; }
+  .night { --back: #0c1326; }
+  .night i { box-shadow: inset 7px -4px 0 -1px #d9b871, 0 0 0 1px rgba(217, 184, 113, .4); }
+  .pet { --back: #fdeebb; }
+  .pet svg { width: 110px; height: 110px; }
+
+  @media (max-width: 860px) { .pages { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .pages { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) {
+    .pages a { transition: none; }
+    .pages a:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>예은의 바이브코딩 연습 페이지</h1>
+
+  <!-- 페이지를 추가하려면 li 하나를 복사해 주소, 이름, 설명을 바꾸세요. -->
+  <ul class="pages">
+    <li><a href="about.html">
+      <div class="thumb about" aria-hidden="true"></div>
+      <div class="text"><h2>자기소개</h2><p>막대를 움직이면 시간에 따라 하늘색이 바뀌는 소개 페이지</p></div>
+    </a></li>
+    <li><a href="cafe.html">
+      <div class="thumb cafe" aria-hidden="true"><i></i></div>
+      <div class="text"><h2>달빛 다방</h2><p>오늘의 메뉴를 추천해 주는 동네 카페 페이지</p></div>
+    </a></li>
+    <li><a href="cafe-cute.html">
+      <div class="thumb cute" aria-hidden="true"><i></i></div>
+      <div class="text"><h2>달빛 다방: 귀여운 버전</h2><p>파스텔 색과 둥근 모서리로 꾸민 카페 페이지</p></div>
+    </a></li>
+    <li><a href="cafe-paper.html">
+      <div class="thumb paper" aria-hidden="true"><i></i></div>
+      <div class="text"><h2>달빛 다방: 신문 버전</h2><p>흰 바탕에 검은 글자로 신문처럼 짠 카페 페이지</p></div>
+    </a></li>
+    <li><a href="cafe-night.html">
+      <div class="thumb night" aria-hidden="true"><i></i></div>
+      <div class="text"><h2>달빛 다방: 밤 버전</h2><p>짙은 남색에 금색 포인트를 준 고급스러운 카페 페이지</p></div>
+    </a></li>
+    <li><a href="pet.html">
+      <div class="thumb pet" aria-hidden="true">
+        <svg viewBox="0 0 200 200">
+          <ellipse cx="100" cy="104" rx="70" ry="68" fill="#fffaf2"/>
+          <path d="M52 48C24 42 8 72 14 108c4 24 26 28 34 8 6-16 6-44 4-68z" fill="#c99a78"/>
+          <path d="M148 48c28-6 44 24 38 60-4 24-26 28-34 8-6-16-6-44-4-68z" fill="#c99a78"/>
+          <circle cx="74" cy="96" r="8" fill="#4a3f3a"/>
+          <circle cx="126" cy="96" r="8" fill="#4a3f3a"/>
+          <circle cx="77" cy="93" r="2.5" fill="#fff"/>
+          <circle cx="129" cy="93" r="2.5" fill="#fff"/>
+          <ellipse cx="60" cy="118" rx="10" ry="6" fill="#f8c3b4"/>
+          <ellipse cx="140" cy="118" rx="10" ry="6" fill="#f8c3b4"/>
+          <path d="M90 133h20v12a10 10 0 0 1-20 0z" fill="#f29c95"/>
+          <path d="M100 118v10m0 0c-4 9-18 9-21 0m21 0c4 9 18 9 21 0" fill="none" stroke="#4a3f3a" stroke-width="4" stroke-linecap="round"/>
+          <ellipse cx="100" cy="114" rx="11" ry="8" fill="#4a3f3a"/>
+        </svg>
+      </div>
+      <div class="text"><h2>우리 집 강아지 몽이</h2><p>몽이가 좋아하는 것과 하루 일과를 담은 소개 페이지</p></div>
+    </a></li>
+  </ul>
+</main>
+</body>
+</html>
